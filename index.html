@@ -573,7 +573,24 @@
         }
         .p-title { font-size: 1.1rem; font-weight: 600; color: var(--txt); margin-bottom: 0.65rem; }
         .p-desc { color: var(--txt2); font-size: 0.88rem; line-height: 1.85; flex: 1; margin-bottom: 1.4rem; }
-        .p-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.4rem; }
+        .p-card-featured { width: 100%; max-width: 840px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(240px,0.85fr); gap: 0.9rem 1.2rem; align-items: center; padding: 1.25rem; }
+        .p-feature-main { min-width: 0; }
+        .p-subtitle { color: var(--txt); font-size: 0.92rem; line-height: 1.55; max-width: 620px; margin: -0.15rem 0 0.75rem; }
+        .p-desc { font-size: 0.82rem; line-height: 1.65; margin-bottom: 1rem; }
+        .p-image-wrap { margin: 0; padding: 0.4rem; background: rgba(0,0,0,0.28); border: 1px solid var(--cyan-border); }
+        .p-image { width: 100%; height: 195px; display: block; object-fit: contain; }
+        .p-tech-label { margin: 0 0 0.45rem; color: var(--txt3); font: 0.62rem var(--mono); letter-spacing: 1.1px; text-transform: uppercase; }
+        .p-details { grid-column: 1 / -1; border-top: 1px solid var(--cyan-border); padding-top: 0.75rem; }
+        .p-details summary { color: var(--cyan); font: 0.7rem var(--mono); letter-spacing: 0.5px; cursor: pointer; list-style: none; }
+        .p-details summary::-webkit-details-marker { display: none; }
+        .p-details summary::after { content: '+'; float: right; font-size: 1rem; }
+        .p-details[open] summary::after { content: '−'; }
+        .p-details-body { padding-top: 0.9rem; }
+        .p-section-title { color: var(--txt); font: 0.76rem var(--mono); margin: 0 0 0.75rem; }
+        .p-highlights { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.55rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+        .p-highlights li { position: relative; padding-left: 0.9rem; color: var(--txt2); font-size: 0.8rem; line-height: 1.6; }
+        .p-highlights li::before { content: ''; position: absolute; left: 0; top: 0.55rem; width: 5px; height: 5px; background: var(--cyan); transform: rotate(45deg); }        .p-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.4rem; }
+        .p-feature-main .p-tags { margin-bottom: 0; }
         .p-tag {
             font-family: var(--mono);
             font-size: 0.68rem;
@@ -597,41 +614,46 @@
         =========================== */
         .certs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 1.1rem;
+            max-width: 1080px;
+            margin: 0 auto;
+            align-items: stretch;
         }
         .cert {
+            grid-column: span 2;
+            min-height: 220px;
+            display: grid;
+            place-items: center;
+            padding: 1rem;
             background: var(--card);
             border: 1px solid var(--cyan-border);
-            padding: 1.3rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
             clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
-            backdrop-filter: blur(10px);
             transition: var(--ease);
         }
-        .cert:hover { border-color: var(--cyan); box-shadow: var(--glow-s); }
+        .cert:nth-child(4) { grid-column: 2 / span 2; }
+        .cert:nth-child(5) { grid-column: 4 / span 2; }
+        .cert:hover { border-color: var(--cyan); box-shadow: var(--glow-s); transform: translateY(-3px); }
         .cert-art {
-            width: 112px; min-width: 112px; height: 112px;
+            display: grid;
+            place-items: center;
+            width: min(100%, 190px);
+            aspect-ratio: 1;
+            padding: 7px;
             background: var(--txt);
-            display: flex; align-items: center; justify-content: center;
-            padding: 4px;
         }
-        .cert-art img { width: 100%; height: 100%; display: block; object-fit: contain; }
-        .cert-name { font-size: 0.83rem; font-weight: 600; color: var(--txt); margin-bottom: 0.15rem; }
-        .cert-issuer { font-family: var(--mono); font-size: 0.7rem; color: var(--txt3); }
-        .cert-badge {
-            margin-left: auto;
-            font-family: var(--mono);
-            font-size: 0.62rem;
-            padding: 0.15rem 0.5rem;
-            border: 1px dashed rgba(0,229,255,0.28);
-            color: var(--cyan2);
-            white-space: nowrap;
-        }
+        .cert-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-        /* ===========================
+        @media (max-width: 768px) {
+            .certs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .cert:nth-child(4) { grid-column: 1 / span 2; }
+            .cert:nth-child(5) { grid-column: 3 / span 2; }
+        }
+        @media (max-width: 480px) {
+            .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+            .cert, .cert:nth-child(4), .cert:nth-child(5) { grid-column: span 2; }
+            .cert { min-height: 205px; }
+        }        /* ===========================
            CONTACT
         =========================== */
         #contact { background: linear-gradient(180deg,transparent,rgba(0,229,255,0.015),transparent); }
@@ -780,6 +802,10 @@
             .hamburger { display: flex; }
             .about-grid { grid-template-columns: 1fr; }
             .contact-panel { grid-template-columns: 1fr; gap: 2rem; }
+            .p-highlights { grid-template-columns: 1fr; }
+            .p-card-featured { grid-template-columns: 1fr; gap: 1rem; }
+            .p-details { grid-column: 1; }
+            .p-image { height: 190px; }
             .stats-row { grid-template-columns: repeat(3,1fr); }
             .hero-btns { flex-direction: column; align-items: center; }
         }
@@ -905,7 +931,7 @@
 <div class="section-wrap" id="projects">
     <div class="sec-head reveal">
         <p class="sec-label">// ls -la ./work</p>
-        <h2 class="sec-title">Selected <span>Work</span></h2>
+        <h2 class="sec-title">Featured <span>Project</span></h2>
         <div class="sec-line"></div>
     </div>
     <div class="projects-grid" id="projectsGrid"></div>
@@ -957,7 +983,7 @@ const CONFIG = {
     name: "Naveen Kumar",
     title: "DevOps Engineer",
     titles: ["DevOps Engineer", "AWS Platform Engineer", "CI/CD & Observability Engineer"],
-    stats: { experience: 4, projects: 4, certifications: 2 },
+    stats: { experience: 4, projects: 1, certifications: 5 },
     contact: { email: "nnkumar2468@gmail.com", linkedin: "https://www.linkedin.com/in/naveen-kumar-07b1071bb", location: "Bengaluru, India" },
     skills: [
         { name: "AWS Platform", icon: "☁️", tags: ["AWS Organizations", "IAM", "AWS Config", "Lambda", "CloudWatch", "Terraform", "CloudFormation", "EKS", "ECS Fargate", "S3", "DynamoDB", "SQS", "SES", "Step Functions"] },
@@ -982,14 +1008,29 @@ const CONFIG = {
         }
     ],
     projects: [
-        { num: "01", title: "AWS Account Lifecycle Platform", description: "Automated AWS account onboarding and offboarding through Jenkins, coordinating Organizations, baseline CloudFormation, and 10+ enterprise services. Added Okta SAML federation with BU-aware role mappings and tag-gated decommissioning. Reduced provisioning from 2–3 days to under 2 hours.", tags: ["AWS Organizations", "Jenkins", "Python", "Boto3", "Okta", "ServiceNow", "CrowdStrike"], github: null, demo: null },
-        { num: "02", title: "AWS Governance & Error Monitoring", description: "Created 25 AWS Config rules covering IAM, EC2, S3, RDS, VPC/networking, and other services, plus centralized Lambda error monitoring with deduplication, severity escalation, threshold alerts, and daily digests. Automated log-group enrollment and multi-region compliance notifications.", tags: ["AWS Config", "Lambda", "CloudWatch", "SQS", "DynamoDB", "EventBridge", "SES"], github: null, demo: null },
-        { num: "03", title: "EKS Delivery & Production Observability", description: "Built an EKS CI/CD workflow with quality and security checks, ECR image publishing, Helm release gates, smoke tests, and automatic rollback. Deployments fell from 1–2 hours to 12–15 minutes with zero downtime. Prometheus and Grafana helped catch about 40% of incidents before customer reports and cut diagnosis time to under 10 minutes.", tags: ["EKS", "Jenkins", "Docker", "ECR", "Helm", "Trivy", "Prometheus", "Grafana"], github: null, demo: null },
-        { num: "04", title: "Scalable Jenkins on ECS Fargate", description: "Designed Jenkins on ECS Fargate with ephemeral build agents and persistent EFS storage. Documented outcomes include 35% lower infrastructure cost, removal of the fixed build concurrency cap, and 45% faster average deployments.", tags: ["AWS ECS Fargate", "Jenkins", "EFS", "Docker", "JCasC", "Amazon ECR"], github: null, demo: null }
+        {
+            num: "01",
+            title: "Scalable Jenkins CI/CD Platform on AWS ECS Fargate",
+            subtitle: "A Terraform-powered Jenkins platform with dynamic, ephemeral ECS Fargate build agents, automated CI/CD pipelines, and AWS-native monitoring.",
+            image: "assets/scalable-jenkins-fargate.png",
+            description: "Designed a cloud-native Jenkins architecture on AWS ECS Fargate, with persistent Jenkins home on EFS and on-demand build agents. Automated delivery from GitHub webhook through pipeline execution, image publication, and AWS monitoring.",
+            sectionTitle: "Jenkins CI/CD Pipeline Automation with GitHub Webhooks",
+            highlights: [
+                "Deployed and configured Jenkins using Docker Compose.",
+                "Connected a private GitHub repository to Jenkins with secure repository credentials.",
+                "Created declarative Jenkins pipelines with Jenkinsfile and Groovy for repository validation, environment checks, build, and testing.",
+                "Configured GitHub webhooks to trigger builds on code pushes; verified successful webhook deliveries and Jenkins build runs.",
+                "Established secure external webhook connectivity for local development using Cloudflare Tunnel."
+            ],
+            tags: ["Jenkins", "Terraform", "AWS ECS Fargate", "Docker", "Docker Compose", "GitHub", "Git", "Groovy", "Cloudflare Tunnel", "Amazon ECR", "Amazon EFS", "IAM", "CloudWatch"]
+        }
     ],
     certifications: [
-        { badge: "assets/certification-badges/aws-solutions-architect-associate.png", credentialUrl: "https://www.credly.com/org/amazon-web-services/badge/aws-certified-solutions-architect-associate", name: "AWS Certified Solutions Architect – Associate", issuer: "Amazon Web Services", status: "CERTIFIED" },
-        { badge: "https://www.hashicorp.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F2885%2F1787160070-mini-terraform-associate.png&w=1200", credentialUrl: "https://developer.hashicorp.com/certifications/terraform-associate", name: "HashiCorp Certified: Terraform Associate (003)", issuer: "HashiCorp", status: "CERTIFIED" }
+        { badge: "assets/certification-badges/aws-certified-solutions-architect-associate.png", alt: "AWS Certified Solutions Architect Associate badge" },
+        { badge: "assets/certification-badges/hashicorp-certified-terraform-associate-003.png", alt: "HashiCorp Certified Terraform Associate badge" },
+        { badge: "assets/certification-badges/claude-certified-associate-foundations.png", alt: "Claude Certified Associate Foundations badge" },
+        { badge: "assets/certification-badges/well-architected-proficient.png", alt: "AWS Well-Architected Proficient badge" },
+        { badge: "assets/certification-badges/aws-partner-technical-accredited-training-badge.png", alt: "AWS Partner Technical Accredited Training badge" }
     ]
 };
 
@@ -1046,23 +1087,30 @@ function renderExperience() {
 function renderProjects() {
     const grid = document.getElementById('projectsGrid');
     CONFIG.projects.forEach((p, i) => {
-        const el = document.createElement('div');
-        el.className = 'p-card reveal';
+        const el = document.createElement('article');
+        el.className = 'p-card p-card-featured reveal';
         el.style.transitionDelay = `${i * 0.1}s`;
         el.innerHTML = `
-            <div class="p-num">[ ${p.num} ]</div>
-            <div class="p-title">${p.title}</div>
-            <div class="p-desc">${p.description}</div>
-            <div class="p-tags">${p.tags.map(t => `<span class="p-tag">${t}</span>`).join('')}</div>
-            <div class="p-links">
-                ${p.github ? `<a href="${p.github}" class="p-link" target="_blank" rel="noopener">⌥ GitHub</a>` : ''}
-                ${p.demo ? `<a href="${p.demo}" class="p-link" target="_blank">↗ Live Demo</a>` : ''}
+            <div class="p-feature-main">
+                <div class="p-num">FEATURED PROJECT / ${p.num}</div>
+                <h3 class="p-title">${p.title}</h3>
+                <p class="p-subtitle">${p.subtitle}</p>
+                <p class="p-desc">${p.description}</p>
+                <p class="p-tech-label">Technologies</p>
+                <div class="p-tags">${p.tags.map(t => `<span class="p-tag">${t}</span>`).join('')}</div>
             </div>
+            <figure class="p-image-wrap"><img class="p-image" src="${p.image}" alt="Architecture diagram for ${p.title}" loading="lazy"></figure>
+            <details class="p-details">
+                <summary>KEY IMPLEMENTATIONS (${p.highlights.length})</summary>
+                <div class="p-details-body">
+                    <h4 class="p-section-title">${p.sectionTitle}</h4>
+                    <ul class="p-highlights">${p.highlights.map(point => `<li>${point}</li>`).join('')}</ul>
+                </div>
+            </details>
         `;
         grid.appendChild(el);
     });
 }
-
 function renderCerts() {
     const grid = document.getElementById('certsGrid');
     if (!CONFIG.certifications.length) {
@@ -1070,18 +1118,11 @@ function renderCerts() {
         document.querySelector('.nav-links a[href="#certifications"]')?.closest('li')?.remove();
         return;
     }
-    CONFIG.certifications.forEach((c, i) => {
+    CONFIG.certifications.forEach((badge, i) => {
         const el = document.createElement('div');
         el.className = 'cert reveal';
         el.style.transitionDelay = `${i * 0.07}s`;
-        el.innerHTML = `
-            <a class="cert-art" href="${c.credentialUrl}" target="_blank" rel="noopener" aria-label="View ${c.name} credential"><img src="${c.badge}" alt="${c.name} official badge" loading="lazy"></a>
-            <div>
-                <div class="cert-name">${c.name}</div>
-                <div class="cert-issuer">${c.issuer}</div>
-            </div>
-            <div class="cert-badge">${c.status}</div>
-        `;
+        el.innerHTML = `<div class="cert-art"><img src="${badge.badge}" alt="${badge.alt}" loading="lazy"></div>`;
         grid.appendChild(el);
     });
 }
