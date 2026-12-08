@@ -267,6 +267,7 @@
             max-width: 1200px;
             margin: 0 auto;
         }
+        #projects { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
         .sec-head { text-align: center; margin-bottom: 4rem; }
         .sec-label {
             font-family: var(--mono);
@@ -573,23 +574,25 @@
         }
         .p-title { font-size: 1.1rem; font-weight: 600; color: var(--txt); margin-bottom: 0.65rem; }
         .p-desc { color: var(--txt2); font-size: 0.88rem; line-height: 1.85; flex: 1; margin-bottom: 1.4rem; }
-        .p-card-featured { width: 100%; max-width: 840px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(240px,0.85fr); gap: 0.9rem 1.2rem; align-items: center; padding: 1.25rem; }
+        .p-card-featured { width: 100%; max-width: 1000px; margin: 0 auto; padding: 1.5rem; display: grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr); gap: 1.5rem; align-items: center; }
         .p-feature-main { min-width: 0; }
-        .p-subtitle { color: var(--txt); font-size: 0.92rem; line-height: 1.55; max-width: 620px; margin: -0.15rem 0 0.75rem; }
-        .p-desc { font-size: 0.82rem; line-height: 1.65; margin-bottom: 1rem; }
-        .p-image-wrap { margin: 0; padding: 0.4rem; background: rgba(0,0,0,0.28); border: 1px solid var(--cyan-border); }
-        .p-image { width: 100%; height: 195px; display: block; object-fit: contain; }
-        .p-tech-label { margin: 0 0 0.45rem; color: var(--txt3); font: 0.62rem var(--mono); letter-spacing: 1.1px; text-transform: uppercase; }
+        .p-outcome { margin: 0 0 0.8rem; color: var(--txt2); font-size: 0.82rem; line-height: 1.65; }
         .p-details { grid-column: 1 / -1; border-top: 1px solid var(--cyan-border); padding-top: 0.75rem; }
-        .p-details summary { color: var(--cyan); font: 0.7rem var(--mono); letter-spacing: 0.5px; cursor: pointer; list-style: none; }
+        .p-details summary { color: var(--cyan); font: 0.7rem var(--mono); cursor: pointer; list-style: none; }
         .p-details summary::-webkit-details-marker { display: none; }
         .p-details summary::after { content: '+'; float: right; font-size: 1rem; }
-        .p-details[open] summary::after { content: '−'; }
-        .p-details-body { padding-top: 0.9rem; }
-        .p-section-title { color: var(--txt); font: 0.76rem var(--mono); margin: 0 0 0.75rem; }
-        .p-highlights { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.55rem 1.2rem; margin: 0; padding: 0; list-style: none; }
-        .p-highlights li { position: relative; padding-left: 0.9rem; color: var(--txt2); font-size: 0.8rem; line-height: 1.6; }
-        .p-highlights li::before { content: ''; position: absolute; left: 0; top: 0.55rem; width: 5px; height: 5px; background: var(--cyan); transform: rotate(45deg); }        .p-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.4rem; }
+        .p-details[open] summary::after { content: '-'; }
+        .p-details-body { padding-top: 0.85rem; }
+        .p-feature-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+        .p-feature-list li { position: relative; padding-left: 0.9rem; color: var(--txt2); font-size: 0.8rem; line-height: 1.6; }
+        .p-feature-list li::before { content: ''; position: absolute; left: 0; top: 0.55rem; width: 5px; height: 5px; background: var(--cyan); transform: rotate(45deg); }
+        .p-workflow { overflow-wrap: anywhere; margin: 0.65rem 0 0; padding: 0.75rem; background: rgba(0,229,255,0.045); border: 1px solid var(--cyan-border); color: var(--txt2); font: 0.68rem/1.7 var(--mono); }
+        .p-subtitle { color: var(--txt); font-size: 0.92rem; line-height: 1.55; max-width: 620px; margin: -0.15rem 0 0.75rem; }
+        .p-desc { font-size: 0.82rem; line-height: 1.65; margin-bottom: 1rem; }
+        .p-image-wrap { margin: 0; padding: 0; border: 0; background: transparent; }
+        .p-image { width: 100%; height: 290px; display: block; object-fit: contain; }
+        .p-tech-label { margin: 0 0 0.45rem; color: var(--txt3); font: 0.62rem var(--mono); letter-spacing: 1.1px; text-transform: uppercase; }
+        .p-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.4rem; }
         .p-feature-main .p-tags { margin-bottom: 0; }
         .p-tag {
             font-family: var(--mono);
@@ -802,10 +805,8 @@
             .hamburger { display: flex; }
             .about-grid { grid-template-columns: 1fr; }
             .contact-panel { grid-template-columns: 1fr; gap: 2rem; }
-            .p-highlights { grid-template-columns: 1fr; }
-            .p-card-featured { grid-template-columns: 1fr; gap: 1rem; }
-            .p-details { grid-column: 1; }
-            .p-image { height: 190px; }
+            #projects .p-card-featured { grid-template-columns: 1fr; gap: 1rem; }
+            #projects .p-image { height: auto; max-height: 240px; }
             .stats-row { grid-template-columns: repeat(3,1fr); }
             .hero-btns { flex-direction: column; align-items: center; }
         }
@@ -941,7 +942,7 @@
 <div class="section-wrap" id="certifications">
     <div class="sec-head reveal">
         <p class="sec-label">// verify --credentials</p>
-        <h2 class="sec-title">Certifi<span>cations</span></h2>
+        <h2 class="sec-title">Certifications <span>&amp; Badges</span></h2>
         <div class="sec-line"></div>
     </div>
     <div class="certs-grid" id="certsGrid"></div>
@@ -970,7 +971,6 @@
 <!-- ============ FOOTER ============ -->
 <footer>
     <p>Designed &amp; Built by <span>Naveen Kumar</span> &nbsp;·&nbsp; DevOps Engineer &nbsp;·&nbsp; <span>2026</span></p>
-    <p style="margin-top:0.5rem;font-size:0.68rem;opacity:0.4;">// rm -rf impostor_syndrome &amp;&amp; ./deploy_confidence.sh</p>
 </footer>
 
 <script>
@@ -999,30 +999,36 @@ const CONFIG = {
             role: "DevOps Engineer",
             company: "DataGrokr Analytics",
             highlights: [
-                "Designed and deployed Jenkins CI/CD infrastructure on AWS ECS Fargate, reducing infrastructure costs by 35%, eliminating build queue bottlenecks, and improving deployment time by 45%.",
-                "Automated AWS Account Factory multi-account onboarding and lifecycle processes, standardizing provisioning and baseline configurations while reducing manual effort by 80%.",
+                "Compared with the previous Jenkins setup, reduced infrastructure costs by 35%, eliminated build queue bottlenecks, and improved deployment time by 45%.",
+                "Automated AWS Account Factory onboarding and lifecycle processes, standardizing account provisioning and baselines. Compared with the previous manual process, cut onboarding from 2-3 days to under 2 hours and reduced manual effort by 80%.",
                 "Built Terraform and CloudFormation workflows with rollback mechanisms, and managed EKS deployments using Jenkins, Docker, and ECR to support rolling updates, scalability, and availability.",
                 "Strengthened cloud governance and operations with 25+ AWS Config rules across Commercial and GovCloud, automated security baselines, Python Lambda compliance alerts, and production monitoring with CloudWatch, Prometheus, and Grafana."
             ],
-            tags: ["AWS", "ECS Fargate", "Jenkins", "Terraform", "CloudFormation", "EKS", "Docker", "ECR", "AWS Config", "Lambda", "CloudWatch", "Prometheus", "Grafana"]
+            tags: ["AWS", "ECS Fargate", "Jenkins", "Terraform", "EKS", "Docker", "AWS Config", "Lambda", "Observability"]
         }
     ],
     projects: [
         {
             num: "01",
             title: "Scalable Jenkins CI/CD Platform on AWS ECS Fargate",
-            subtitle: "A Terraform-powered Jenkins platform with dynamic, ephemeral ECS Fargate build agents, automated CI/CD pipelines, and AWS-native monitoring.",
+            subtitle: "A cloud-native Jenkins platform on AWS ECS Fargate with Terraform automation, persistent controller storage, and dynamic ephemeral build agents.",
             image: "assets/scalable-jenkins-fargate.png",
-            description: "Designed a cloud-native Jenkins architecture on AWS ECS Fargate, with persistent Jenkins home on EFS and on-demand build agents. Automated delivery from GitHub webhook through pipeline execution, image publication, and AWS monitoring.",
-            sectionTitle: "Jenkins CI/CD Pipeline Automation with GitHub Webhooks",
-            highlights: [
-                "Deployed and configured Jenkins using Docker Compose.",
-                "Connected a private GitHub repository to Jenkins with secure repository credentials.",
-                "Created declarative Jenkins pipelines with Jenkinsfile and Groovy for repository validation, environment checks, build, and testing.",
-                "Configured GitHub webhooks to trigger builds on code pushes; verified successful webhook deliveries and Jenkins build runs.",
-                "Established secure external webhook connectivity for local development using Cloudflare Tunnel."
+            outcome: "Established automated infrastructure provisioning, isolated on-demand build execution, persistent Jenkins storage, centralized monitoring, and end-to-end pipeline orchestration.",
+            workflow: "GitHub push -> Webhook trigger -> Jenkins Controller -> Dynamic ECS Fargate Agent -> Build and Test -> Docker Image Build -> Amazon ECR -> Agent Cleanup",
+            features: [
+                "Deployed a persistent Jenkins Controller on AWS ECS Fargate with Amazon EFS for durable configuration and job data.",
+                "Implemented dynamic, ephemeral Jenkins build agents using ECS Fargate for on-demand job execution and resource scalability.",
+                "Automated AWS infrastructure provisioning using reusable Terraform modules.",
+                "Integrated GitHub webhooks for automated CI/CD pipeline triggering on code commits and pushes.",
+                "Developed declarative Jenkins pipelines using Groovy and Jenkins Configuration as Code (JCasC).",
+                "Configured Amazon ECR for container image storage and management.",
+                "Implemented AWS IAM roles and policies following least-privilege principles.",
+                "Configured an Application Load Balancer and HTTPS access for secure Jenkins connectivity.",
+                "Integrated Amazon CloudWatch for centralized logging, monitoring, and operational visibility.",
+                "Implemented build isolation, automated agent cleanup, and resource optimization using ECS Fargate.",
+                "Evaluated AWS Fargate Spot to optimize infrastructure costs."
             ],
-            tags: ["Jenkins", "Terraform", "AWS ECS Fargate", "Docker", "Docker Compose", "GitHub", "Git", "Groovy", "Cloudflare Tunnel", "Amazon ECR", "Amazon EFS", "IAM", "CloudWatch"]
+            tags: ["AWS ECS Fargate", "Amazon ECR", "Amazon EFS", "Application Load Balancer", "IAM", "CloudWatch", "Terraform", "Jenkins", "Docker", "Groovy", "GitHub", "JCasC"]
         }
     ],
     certifications: [
@@ -1033,7 +1039,6 @@ const CONFIG = {
         { badge: "assets/certification-badges/aws-partner-technical-accredited-training-badge.png", alt: "AWS Partner Technical Accredited Training badge" }
     ]
 };
-
 
 /* ==========================================================
    RENDER FUNCTIONS
@@ -1095,18 +1100,10 @@ function renderProjects() {
                 <div class="p-num">FEATURED PROJECT / ${p.num}</div>
                 <h3 class="p-title">${p.title}</h3>
                 <p class="p-subtitle">${p.subtitle}</p>
-                <p class="p-desc">${p.description}</p>
                 <p class="p-tech-label">Technologies</p>
                 <div class="p-tags">${p.tags.map(t => `<span class="p-tag">${t}</span>`).join('')}</div>
             </div>
-            <figure class="p-image-wrap"><img class="p-image" src="${p.image}" alt="Architecture diagram for ${p.title}" loading="lazy"></figure>
-            <details class="p-details">
-                <summary>KEY IMPLEMENTATIONS (${p.highlights.length})</summary>
-                <div class="p-details-body">
-                    <h4 class="p-section-title">${p.sectionTitle}</h4>
-                    <ul class="p-highlights">${p.highlights.map(point => `<li>${point}</li>`).join('')}</ul>
-                </div>
-            </details>
+            <figure class="p-image-wrap"><img class="p-image" src="${p.image}" alt="AWS ECS Fargate architecture diagram for ${p.title}" loading="lazy"></figure>
         `;
         grid.appendChild(el);
     });
